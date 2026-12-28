@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI-решения для реальных задач бизнеса: автоматизация работы с информацией, коммуникациями и контентом.">
+  <meta name="theme-color" content="#18314F">
+  <title>AI-решения для реальных задач бизнеса</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2318314F'/%3E%3Crect x='7' y='7' width='18' height='18' fill='%239D4F2C'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #18314F;
+      --paper: #F7F5F0;
+      --white: #FFFFFF;
+      --royal: #2851A3;
+      --copper: #9D4F2C;
+      --ink: #172638;
+      --muted: #526174;
+      --header: 72px;
+    }
+
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Manrope, "Segoe UI", sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+
+    img, svg { max-width: 100%; }
+
+    h1, h2, h3, .brand-name {
+      font-family: Literata, Georgia, "Times New Roman", serif;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin: 0;
+    }
+
+    p { margin: 0; }
+
+    a { color: var(--royal); }
+
+    :focus-visible {
+      outline: 2px solid var(--royal);
+      outline-offset: 3px;
+    }
+
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -48px;
+      z-index: 80;
+      background: var(--white);
+      color: var(--ink);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .skip:focus { top: 12px; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    .header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 40;
+      height: var(--header);
+      display: flex;
+      align-items: center;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .header.is-top { background: transparent; }
+
+    .header.is-solid {
+      background: var(--paper);
+      border-bottom: 1px solid #1726381a;
+    }
+
+    .header .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: min(1120px, calc(100% - 32px));
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--paper);
+      min-height: 44px;
+    }
+
+    .header.is-solid .brand { color: var(--navy); }
+
+    .brand-mark {
+      width: 14px;
+      height: 14px;
+      background: var(--copper);
+      flex: none;
+    }
+
+    .brand-name { font-size: 1.2rem; }
+
+    .menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid #F7F5F080;
+      background: transparent;
+      color: var(--paper);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .header.is-solid .menu-btn {
+      color: var(--navy);
+      border-color: #17263833;
+    }
+
+    .menu-icon {
+      width: 16px;
+      height: 10px;
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .menu-icon span {
+      display: block;
+      height: 1.5px;
+      background: currentColor;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px 18px;
+    }
+
+    .nav a {
+      color: var(--paper);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .header.is-solid .nav a { color: var(--ink); }
+
+    .nav a:hover { color: var(--copper); }
+
+    .header.is-top .nav .btn {
+      background: var(--paper);
+      color: var(--navy);
+    }
+
+    .header.is-solid .nav .btn {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .header.is-solid .nav .btn:hover { background: var(--royal); color: var(--white); }
+
+    .hero {
+      background: var(--navy);
+      color: var(--paper);
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: calc(var(--header) + 28px) 0 72px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero :focus-visible { outline-color: var(--paper); }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .kicker {
+      margin: 0 0 14px;
+      color: var(--copper);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero .kicker { color: var(--paper); }
+
+    h1 {
+      font-size: clamp(2.15rem, 4.6vw, 4.15rem);
+      max-width: 12ch;
+      color: var(--white);
+    }
+
+    .lede {
+      margin-top: 22px;
+      max-width: 42ch;
+      font-size: 1.12rem;
+      color: #F7F5F0d6;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .audience {
+      margin-top: 28px;
+      max-width: 48ch;
+      color: #F7F5F0b8;
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: var(--navy);
+      color: var(--white);
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn:hover { background: var(--royal); color: var(--white); }
+
+    .btn-line {
+      background: transparent;
+      color: var(--navy);
+      border-color: #18314F;
+    }
+
+    .btn-line:hover { background: var(--navy); color: var(--white); }
+
+    .hero .btn-primary {
+      background: var(--paper);
+      color: var(--navy);
+    }
+
+    .hero .btn-primary:hover { background: var(--white); color: var(--navy); }
+
+    .hero .btn-line {
+      color: var(--paper);
+      border-color: #F7F5F080;
+    }
+
+    .hero .btn-line:hover {
+      background: #F7F5F014;
+      color: var(--white);
+    }
+
+    .header .btn { min-height: 42px; padding: 8px 14px; }
+
+    .sheet {
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 28px 60px #17263855;
+    }
+
+    .sheet-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .sheet-top span { display: inline-flex; align-items: center; gap: 8px; }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--copper);
+      display: inline-block;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .flow-k {
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .inbox, .outbox {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .inbox li, .outbox li {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      line-height: 1.35;
+    }
+
+    .inbox li {
+      border-left: 3px solid var(--copper);
+      color: var(--ink);
+    }
+
+    .outbox li {
+      display: grid;
+      gap: 2px;
+      border: 1px solid #2851A333;
+    }
+
+    .outbox b { font-size: 0.95rem; }
+    .outbox span, .inbox em {
+      color: var(--muted);
+      font-style: normal;
+      font-size: 0.82rem;
+    }
+
+    .bridge {
+      align-self: center;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      background: var(--navy);
+      color: var(--paper);
+      border-radius: 999px;
+      padding: 14px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .sheet-note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    [id] { scroll-margin-top: 88px; }
+
+    .section { padding: 88px 0; }
+
+    .section h2 { font-size: clamp(1.8rem, 3vw, 2.7rem); max-width: 16ch; }
+
+    .section .intro {
+      margin-top: 16px;
+      max-width: 62ch;
+      color: var(--muted);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .pipeline, .steps, .trio {
+      list-style: none;
+      margin: 28px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 32px; }
+
+    .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 28px; }
+
+    .pipeline li, .steps li, .trio li, .project-card, .panel, .source {
+      background: var(--white);
+      border: 1px solid #17263814;
+      border-radius: 16px;
+    }
+
+    .pipeline li, .steps li, .trio li { padding: 18px; }
+
+    .step-no {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--copper);
+      font-family: Literata, Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 650;
+    }
+
+    .pipeline h3, .steps h3, .trio h3, .project-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .pipeline p, .steps p, .trio p, .project-card p { color: var(--muted); }
+
+    .panel { padding: 22px; }
+
+    .demo-flag {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 4px 8px;
+      border: 1px solid var(--copper);
+      border-radius: 999px;
+      color: var(--copper);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .query {
+      margin: 0 0 18px;
+      padding: 14px 16px;
+      background: var(--paper);
+      border-radius: 12px;
+      border-left: 3px solid var(--copper);
+    }
+
+    .query figcaption {
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .query blockquote {
+      margin: 0;
+      font-family: Literata, Georgia, serif;
+      font-size: 1.2rem;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .offers { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+
+    .offer {
+      padding-bottom: 12px;
+      border-bottom: 1px solid #17263814;
+    }
+
+    .offer:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    .offer h3 { font-size: 1.12rem; margin-bottom: 4px; }
+
+    .offer p { color: var(--muted); }
+
+    .meta { margin-top: 4px; font-size: 0.92rem; }
+
+    .text-btn {
+      margin-top: 8px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--royal);
+      font: inherit;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .source {
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: var(--paper);
+    }
+
+    .source p { color: var(--ink); }
+
+    .section-head { max-width: 640px; margin-bottom: 28px; }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      min-height: 100%;
+    }
+
+    .card-kicker {
+      margin-bottom: 10px;
+      color: var(--copper);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .status {
+      display: inline-flex;
+      align-self: flex-start;
+      margin-bottom: 12px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--copper);
+      color: var(--copper);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .plain-list {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+    }
+
+    .plain-list li {
+      position: relative;
+      margin: 8px 0;
+      padding-left: 16px;
+      color: var(--ink);
+    }
+
+    .plain-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--copper);
+    }
+
+    .mini-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .mini-flow span {
+      background: var(--paper);
+      border-radius: 8px;
+      padding: 6px 8px;
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .mini-flow i {
+      color: var(--copper);
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .project-card .actions { margin-top: auto; padding-top: 18px; }
+
+    .band-note {
+      margin-top: 18px;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .field { margin-bottom: 16px; }
+
+    select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #17263833;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      font-size: 1rem;
+    }
+
+    textarea { min-height: 150px; resize: vertical; }
+
+    .preview-label {
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    pre.preview {
+      margin: 0;
+      padding: 14px;
+      min-height: 180px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: var(--paper);
+      border-radius: 12px;
+      color: var(--ink);
+      font-family: Manrope, "Segoe UI", sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    .form-status {
+      min-height: 1.5em;
+      margin-top: 12px;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .hint { margin-top: 10px; color: var(--muted); font-size: 0.92rem; }
+
+    .telegram-slot { margin-top: 22px; }
+
+    .footer {
+      padding: 28px 0 40px;
+      border-top: 1px solid #1726381a;
+      color: var(--muted);
+    }
+
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px 28px;
+      flex-wrap: wrap;
+      align-items: start;
+    }
+
+    .footer nav { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+
+    .footer a { color: var(--ink); text-decoration: none; font-weight: 600; }
+
+    .footer a:hover { color: var(--royal); }
+
+    @media (max-width: 980px) {
+      .menu-btn { display: inline-flex; }
+
+      .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 8px 16px 18px;
+        background: var(--navy);
+        border-bottom: 1px solid #F7F5F022;
+      }
+
+      .header.is-solid .nav {
+        background: var(--paper);
+        border-bottom-color: #1726381a;
+      }
+
+      .nav.is-open { display: flex; }
+
+      .nav a {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+      }
+
+      .hero-grid, .split, .contact-grid { grid-template-columns: 1fr; }
+      .hero { align-items: start; }
+      h1 { max-width: 14ch; }
+    }
+
+    @media (max-width: 800px) {
+      .pipeline, .steps, .trio { grid-template-columns: 1fr; }
+      .section { padding: 64px 0; }
+    }
+
+    @media (max-width: 640px) {
+      .flow { grid-template-columns: 1fr; }
+      .bridge {
+        writing-mode: horizontal-tb;
+        transform: none;
+        justify-self: start;
+        padding: 8px 12px;
+      }
+      .actions .btn { width: 100%; }
+      .sheet { padding: 16px; }
+      .header .nav .btn { width: 100%; }
+    }
+
+    @media (max-width: 360px) {
+      .wrap, .header .wrap { width: calc(100% - 24px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#solutions">К решениям</a>
+  <header class="header is-top" id="header">
+    <div class="wrap">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">AI-решения</span>
+      </a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        Меню
+      </button>
+      <nav class="nav" id="nav" aria-label="Разделы сайта">
+        <a href="#realty">Недвижимость</a>
+        <a href="#more">Направления</a>
+        <a href="#custom">Под задачу</a>
+        <a href="#partners">Партнёрам</a>
+        <a href="#contacts">Контакты</a>
+        <a class="btn" href="#contacts" data-direction="">Обсудить</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Витрина практических разработок</p>
+          <h1 id="hero-title">AI-решения для реальных задач бизнеса</h1>
+          <p class="lede">Автоматизация работы с информацией, коммуникациями и контентом. Освобождаем время для задач, которые действительно требуют вашего внимания.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#contacts" data-direction="">Обсудить автоматизацию</a>
+            <a class="btn btn-line" href="#solutions">Посмотреть решения</a>
+          </div>
+          <p class="audience">Для предпринимателей, руководителей компаний, агентств недвижимости, маркетологов и специалистов по автоматизации.</p>
+        </div>
+
+        <div class="sheet">
+          <div class="sheet-top">
+            <span><i class="dot" aria-hidden="true"></i> Схема работы</span>
+            <span>поток → результат</span>
+          </div>
+          <div class="flow">
+            <div>
+              <p class="flow-k">Входящее</p>
+              <ul class="inbox">
+                <li><em>Сообщение</em><br>Новое предложение в одном чате</li>
+                <li><em>Сообщение</em><br>Условия и сроки в другом</li>
+                <li><em>Фрагмент</em><br>Ещё одна деталь без общей картины</li>
+              </ul>
+            </div>
+            <div class="bridge">AI-ассистент</div>
+            <div>
+              <p class="flow-k">Понятный итог</p>
+              <ul class="outbox">
+                <li><b>Суть</b><span>что именно важно</span></li>
+                <li><b>Дата</b><span>когда это появилось</span></li>
+                <li><b>Источник</b><span>где открыть оригинал</span></li>
+              </ul>
+            </div>
+          </div>
+          <p class="sheet-note">Ассистент собирает разрозненный поток в короткую структуру, с которой можно работать сразу.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="solutions">
+      <section class="section" id="realty" aria-labelledby="realty-title">
+        <div class="wrap">
+        <div class="split">
+          <div>
+            <p class="kicker">Недвижимость</p>
+            <h2 id="realty-title">Telegram AI-ассистент</h2>
+            <p class="intro">Один из основных проектов. Ассистент помогает разбирать поток сообщений от застройщиков и собирать из него понятную подборку.</p>
+            <p class="intro">Решение испытано на собственных задачах: так обрабатывалась информация из более чем ста Telegram-чатов застройщиков.</p>
+            <p class="intro">В чатах каждый день появляются новые предложения. Следить за ними вручную долго, а нужный вариант легко пропустить среди остальных сообщений. Ассистент принимает запрос обычными словами и возвращает структуру: что предлагают, когда сообщение опубликовано и где его открыть.</p>
+          </div>
+
+          <div class="panel" id="realty-demo">
+            <p class="demo-flag">Демонстрация</p>
+            <p class="hint" style="margin-top:0">Названия, даты и тексты условные. Это образец результата, а не реальные предложения.</p>
+            <figure class="query">
+              <figcaption>Пример запроса</figcaption>
+              <blockquote>Найди выгодные предложения от застройщиков за последние семь дней.</blockquote>
+            </figure>
+            <h3>Как выглядит результат</h3>
+            <p class="hint">Структурированная подборка: предложение, дата публикации и переход к исходному сообщению.</p>
+            <ul class="offers" style="margin-top:14px">
+              <li class="offer">
+                <h3>ЖК «Северный берег»</h3>
+                <p>Двухкомнатная квартира, скидка на машино-место.</p>
+                <p class="meta">Дата публикации: 27 декабря</p>
+                <button class="text-btn" type="button" aria-expanded="false" aria-controls="src-1">Исходное сообщение</button>
+                <div class="source" id="src-1" hidden>
+                  <p>Демонстрационный текст: «Северный берег, 2-комн. 54 м², машино-место со скидкой при брони на этой неделе.»</p>
+                </div>
+              </li>
+              <li class="offer">
+                <h3>ЖК «Парк на Линии»</h3>
+                <p>Студия, рассрочка без удорожания на год.</p>
+                <p class="meta">Дата публикации: 24 декабря</p>
+                <button class="text-btn" type="button" aria-expanded="false" aria-controls="src-2">Исходное сообщение</button>
+                <div class="source" id="src-2" hidden>
+                  <p>Демонстрационный текст: «Парк на Линии, студии, рассрочка 0% на 12 месяцев. Подробности в этом сообщении.»</p>
+                </div>
+              </li>
+              <li class="offer">
+                <h3>ЖК «Речной квартал»</h3>
+                <p>Трёхкомнатная квартира, кладовая в подарок.</p>
+                <p class="meta">Дата публикации: 22 декабря</p>
+                <button class="text-btn" type="button" aria-expanded="false" aria-controls="src-3">Исходное сообщение</button>
+                <div class="source" id="src-3" hidden>
+                  <p>Демонстрационный текст: «Речной квартал, 3-комн., кладовая в подарок при бронировании до конца месяца.»</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <ol class="pipeline">
+          <li>
+            <span class="step-no">01</span>
+            <h3>Чаты застройщиков</h3>
+            <p>Сообщения приходят в разные чаты и не складываются в одну картину.</p>
+          </li>
+          <li>
+            <span class="step-no">02</span>
+            <h3>Запрос своими словами</h3>
+            <p>Задачу можно сформулировать так, как вы сами её ставите.</p>
+          </li>
+          <li>
+            <span class="step-no">03</span>
+            <h3>Подборка</h3>
+            <p>Предложение, дата публикации и ссылка на исходное сообщение.</p>
+          </li>
+        </ol>
+        <div class="actions">
+          <a class="btn" href="#contacts" data-direction="Telegram AI-ассистент для недвижимости">Обсудить этот проект</a>
+        </div>
+        </div>
+      </section>
+
+      <!--
+        Новая карточка направления:
+        1. Скопируйте любой <article class="project-card"> и задайте свой id.
+        2. Добавьте ссылку в шапку и в подвал.
+        3. Добавьте <option> в форме с тем же значением, что data-direction у кнопки.
+        Сетка сама поставит карточку в ряд.
+      -->
+      <section class="section" id="more" aria-labelledby="more-title" style="padding-top:0">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">Другие направления</p>
+            <h2 id="more-title">Продажи, контент и информация</h2>
+            <p class="intro">Рядом с ассистентом для недвижимости — задачи, которые тоже забирают время у менеджеров и маркетинга.</p>
+          </div>
+          <div class="project-grid">
+            <article class="project-card" id="sales">
+              <p class="card-kicker">Продажи и коммуникации</p>
+              <p class="status">В разработке</p>
+              <h3>AI-менеджер звонков</h3>
+              <p>Проект для автоматизации обработки звонков и помощи менеджерам в работе с клиентами.</p>
+              <p class="hint">Назначение уже определено, само решение ещё в разработке. Обсудить задачу можно уже сейчас.</p>
+              <div class="actions">
+                <a class="btn btn-line" href="#contacts" data-direction="AI-менеджер звонков">Обсудить направление</a>
+              </div>
+            </article>
+
+            <article class="project-card" id="content">
+              <p class="card-kicker">Маркетинг и контент</p>
+              <h3>Видеоконтент-завод</h3>
+              <p>Направление для компаний, которым нужно регулярно выпускать видео, а не собирать каждый ролик с нуля.</p>
+              <ul class="plain-list">
+                <li>поиск идей</li>
+                <li>подготовка сценариев</li>
+                <li>организация производства видеоконтента</li>
+                <li>регулярный выпуск материалов для бизнеса</li>
+              </ul>
+              <div class="actions">
+                <a class="btn btn-line" href="#contacts" data-direction="Видеоконтент-завод">Обсудить направление</a>
+              </div>
+            </article>
+
+            <article class="project-card" id="info">
+              <p class="card-kicker">Работа с информацией</p>
+              <h3>AI-транскрибатор</h3>
+              <p>Преобразование аудио и видео в текст помогает быстрее работать с обучением, интервью, встречами и другими информационными материалами.</p>
+              <div class="mini-flow" aria-hidden="true">
+                <span>Аудио и видео</span>
+                <i>→</i>
+                <span>Текст</span>
+                <i>→</i>
+                <span>Дальнейшая работа</span>
+              </div>
+              <div class="actions">
+                <a class="btn btn-line" href="#contacts" data-direction="AI-транскрибатор">Обсудить направление</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="section" id="custom" aria-labelledby="custom-title">
+      <div class="wrap">
+        <p class="kicker">Индивидуальная автоматизация</p>
+        <h2 id="custom-title">Если задача своя</h2>
+        <p class="intro">Раздел для тех, у кого уже есть собственная задача и нужно подходящее AI-решение, а не готовая карточка с витрины.</p>
+        <ol class="steps">
+          <li>
+            <span class="step-no">01</span>
+            <h3>Обсуждение бизнес-задачи</h3>
+            <p>Разбираем, какая работа отнимает время и что в ней должно измениться.</p>
+          </li>
+          <li>
+            <span class="step-no">02</span>
+            <h3>Проектирование решения</h3>
+            <p>Описываем, какую часть задачи берёт на себя AI и как этим будут пользоваться.</p>
+          </li>
+          <li>
+            <span class="step-no">03</span>
+            <h3>Создание прототипа</h3>
+            <p>Собираем первую рабочую версию, на которой задачу уже можно попробовать.</p>
+          </li>
+          <li>
+            <span class="step-no">04</span>
+            <h3>Тестирование и доработка</h3>
+            <p>Проверяем прототип на вашей задаче и уточняем то, что мешает в работе.</p>
+          </li>
+        </ol>
+        <div class="actions">
+          <a class="btn" href="#contacts" data-direction="Индивидуальная автоматизация">Обсудить свою задачу</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="partners" aria-labelledby="partners-title" style="padding-top:0">
+      <div class="wrap">
+        <p class="kicker">Партнёрство</p>
+        <h2 id="partners-title">Совместные проекты</h2>
+        <p class="intro">Приглашаем разработчиков, специалистов по автоматизации и владельцев AI-продуктов к совместным проектам, обмену опытом и разработке новых решений.</p>
+        <ul class="trio">
+          <li>
+            <span class="step-no">01</span>
+            <h3>Совместные проекты</h3>
+            <p>Когда у задачи есть и бизнес-смысл, и техническая сторона, её проще вести вместе.</p>
+          </li>
+          <li>
+            <span class="step-no">02</span>
+            <h3>Обмен опытом</h3>
+            <p>Практические находки из своих задач полезнее, чем общие разговоры об AI.</p>
+          </li>
+          <li>
+            <span class="step-no">03</span>
+            <h3>Новые решения</h3>
+            <p>Если продукт уже есть, его можно развивать вместе под конкретную работу бизнеса.</p>
+          </li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="#contacts" data-direction="Партнёрство">Предложить сотрудничество</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts" aria-labelledby="contacts-title" style="padding-top:0">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="kicker">Контакты</p>
+          <h2 id="contacts-title">Обсудить бизнес-задачу</h2>
+          <p class="intro">Выберите направление, опишите задачу и скопируйте подготовленное сообщение. Его можно отправить в Telegram или другим удобным способом.</p>
+          <p class="band-note">Текст собирается в браузере и с сайта никуда не отправляется.</p>
+          <div class="telegram-slot" id="telegram-slot"></div>
+        </div>
+        <form class="panel" id="contact-form">
+          <div class="field">
+            <label for="direction">Направление</label>
+            <select id="direction" name="direction">
+              <option value="">Выберите направление</option>
+              <option>Telegram AI-ассистент для недвижимости</option>
+              <option>AI-менеджер звонков</option>
+              <option>Видеоконтент-завод</option>
+              <option>AI-транскрибатор</option>
+              <option>Индивидуальная автоматизация</option>
+              <option>Партнёрство</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="task">Задача</label>
+            <textarea id="task" name="task" placeholder="Коротко опишите, что нужно автоматизировать"></textarea>
+          </div>
+          <p class="preview-label" id="preview-label">Подготовленное сообщение</p>
+          <pre class="preview" id="preview" aria-labelledby="preview-label"></pre>
+          <div class="actions">
+            <button class="btn" type="submit">Скопировать сообщение</button>
+          </div>
+          <p class="form-status" id="copy-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>AI-решения для реальных задач бизнеса. Ищем клиентов и партнёров для совместных проектов.</p>
+      <nav aria-label="Нижняя навигация">
+        <a href="#realty">Недвижимость</a>
+        <a href="#sales">Продажи</a>
+        <a href="#content">Контент</a>
+        <a href="#info">Информация</a>
+        <a href="#custom">Под задачу</a>
+        <a href="#partners">Партнёрам</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    /*
+      Ссылка на Telegram.
+      Впишите имя пользователя без @, например "ivan_petrov".
+      Пока здесь пусто или стоит заглушка, кнопка на сайте не показывается.
+    */
+    var TELEGRAM_USERNAME = "";
+
+    (function () {
+      var header = document.getElementById("header");
+      var menuBtn = document.getElementById("menu-btn");
+      var nav = document.getElementById("nav");
+      var select = document.getElementById("direction");
+      var task = document.getElementById("task");
+      var preview = document.getElementById("preview");
+      var status = document.getElementById("copy-status");
+      var form = document.getElementById("contact-form");
+
+      function paintHeader() {
+        var solid = window.scrollY > 12;
+        header.classList.toggle("is-top", !solid);
+        header.classList.toggle("is-solid", solid);
+      }
+
+      paintHeader();
+      window.addEventListener("scroll", paintHeader, { passive: true });
+
+      function closeMenu() {
+        nav.classList.remove("is-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      }
+
+      menuBtn.addEventListener("click", function () {
+        var open = nav.classList.toggle("is-open");
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      nav.addEventListener("click", function (event) {
+        if (event.target.closest("a")) closeMenu();
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeMenu();
+          menuBtn.focus();
+        }
+      });
+
+      function directionLabel() {
+        if (!select.value) return "не выбрано";
+        return select.options[select.selectedIndex].text;
+      }
+
+      function buildMessage() {
+        var taskText = task.value.trim() || "не описана";
+        return [
+          "Здравствуйте!",
+          "",
+          "Хочу обсудить задачу.",
+          "Направление: " + directionLabel(),
+          "",
+          "Задача:",
+          taskText
+        ].join("\n");
+      }
+
+      function updatePreview() {
+        preview.textContent = buildMessage();
+      }
+
+      select.addEventListener("change", updatePreview);
+      task.addEventListener("input", updatePreview);
+      updatePreview();
+
+      document.querySelectorAll("[data-direction]").forEach(function (link) {
+        link.addEventListener("click", function () {
+          select.value = link.getAttribute("data-direction") || "";
+          updatePreview();
+          window.setTimeout(function () { task.focus(); }, 350);
+        });
+      });
+
+      function copyWithCommand(text) {
+        return new Promise(function (resolve, reject) {
+          var area = document.createElement("textarea");
+          area.value = text;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.left = "0";
+          area.style.top = "0";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.focus();
+          area.select();
+          area.setSelectionRange(0, area.value.length);
+          try {
+            var ok = document.execCommand("copy");
+            document.body.removeChild(area);
+            if (ok) resolve();
+            else reject();
+          } catch (error) {
+            document.body.removeChild(area);
+            reject(error);
+          }
+        });
+      }
+
+      function copyText(text) {
+        var legacy = function () { return copyWithCommand(text); };
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(legacy);
+        }
+        return legacy();
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var message = buildMessage();
+        updatePreview();
+        copyText(message).then(function () {
+          var missing = !select.value || !task.value.trim();
+          status.textContent = missing
+            ? "Сообщение скопировано. Направление или описание задачи пока не заполнены — при желании допишите их перед отправкой."
+            : "Сообщение скопировано. Его можно вставить в Telegram или письмо.";
+        }).catch(function () {
+          status.textContent = "Автоматически скопировать не удалось. Выделите текст сообщения выше и скопируйте его вручную.";
+          var range = document.createRange();
+          range.selectNodeContents(preview);
+          var selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+        });
+      });
+
+      document.querySelectorAll(".text-btn[aria-controls]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var panel = document.getElementById(button.getAttribute("aria-controls"));
+          var open = button.getAttribute("aria-expanded") === "true";
+          button.setAttribute("aria-expanded", open ? "false" : "true");
+          panel.hidden = open;
+        });
+      });
+
+      var slot = document.getElementById("telegram-slot");
+      var name = String(TELEGRAM_USERNAME || "").trim().replace(/^@/, "");
+      var blocked = {
+        username: true,
+        yourusername: true,
+        your_username: true,
+        example: true,
+        telegram: true,
+        test: true,
+        changeme: true,
+        user: true,
+        name: true,
+        noname: true
+      };
+      var valid = /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(name) && !blocked[name.toLowerCase()];
+      if (!valid) {
+        var hint = document.createElement("p");
+        hint.className = "hint";
+        hint.textContent = "Ссылка на Telegram появится здесь после настоящего имени пользователя. Его нужно вписать в TELEGRAM_USERNAME в начале скрипта в index.html, без символа @.";
+        slot.appendChild(hint);
+      } else {
+        var link = document.createElement("a");
+        link.className = "btn";
+        link.href = "https://t.me/" + name;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Написать в Telegram";
+        var note = document.createElement("p");
+        note.className = "hint";
+        note.textContent = "@" + name;
+        slot.append(link, note);
+      }
+    })();
+  </script>
+</body>
+</html>
